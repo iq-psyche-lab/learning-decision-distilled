@@ -1,0 +1,178 @@
+# =============================================================================
+# Learning & Decision Distilled — .gitignore  (Psyche L2)
+# =============================================================================
+
+# ── Python ──────────────────────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.pyd
+
+# Distribution / Packaging
+.Python
+build/
+dist/
+eggs/
+.eggs/
+*.egg-info/
+*.egg
+MANIFEST
+sdist/
+wheels/
+pip-wheel-metadata/
+share/python-wheels/
+
+# Virtual environments
+.env
+.venv
+env/
+venv/
+ENV/
+env.bak/
+venv.bak/
+
+# ── Jupyter Notebook ─────────────────────────────────────────────────────────
+.ipynb_checkpoints/
+*/.ipynb_checkpoints/
+profile_default/
+ipython_config.py
+
+# ── NumPy / SciPy cache ──────────────────────────────────────────────────────
+*.npy
+*.npz
+*.pkl
+*.pickle
+*.joblib
+
+# ── 가치 계산·RL 실험 산출물 ─────────────────────────────────────────────────
+# Q-학습 수렴 로그, Rescorla–Wagner 시행, 할인 곡선, 전망 이론, 게임 시뮬레이션의 직렬화 결과
+q_learning_runs/       # TD·Q-학습 수렴 로그
+rescorla_wagner_runs/  # 조건화 시행 로그
+discounting_runs/      # 지수·쌍곡 할인 곡선
+prospect_runs/         # 전망 이론 가치 함수
+game_sims/             # 죄수의 딜레마·최후통첩·신뢰 게임
+model_based_free_runs/ # 두 시스템 가중 혼합
+*.trials
+
+# ── Experiment outputs ───────────────────────────────────────────────────────
+# 생성된 그림 (각 챕터)
+# Ch1: 가치 회로 도식 · 효용 곡선 · 시스템 1/2
+# Ch2: Rescorla–Wagner 포화 · TD 오차 전파 · 도파민 RPE · Q-학습 수렴
+# Ch3: 모델 기반/프리 비교 · devaluation · 중독 가치 왜곡 · 자기 통제
+# Ch4: 전망 이론 가치 함수 · 가용성 · 닻 내리기 · 생태적 합리성
+# Ch5: 지수 vs 쌍곡 할인 · 시간 선호 역전 · 현재 편향 βδ
+# Ch6: 팃포탯 · 최후통첩 거부율 · 신뢰 게임 · 사회적 학습
+# Ch7: Q-학습 · 할인 역전 · 편향 · 최후통첩 시뮬레이션
+*.png
+*.jpg
+*.jpeg
+*.svg
+*.pdf
+*.gif
+*.mp4
+
+# 결과 / 로그
+results/
+outputs/
+logs/
+runs/
+*.log
+*.csv
+*.tsv
+
+# ── 매개변수 sweep ───────────────────────────────────────────────────────────
+# 학습률 α · 할인 γ·δ·k · 손실 회피 λ · 공정성 파라미터 sweep
+sweeps/
+param_studies/
+*.db
+*.sqlite
+*.sqlite3
+
+# ── 대규모 시뮬레이션 cache ──────────────────────────────────────────────────
+sim_cache/
+ensemble_cache/
+batch_results/
+
+# ── IDE / Editor ─────────────────────────────────────────────────────────────
+.idea/
+*.iml
+*.iws
+*.ipr
+.vscode/
+*.code-workspace
+*.swp
+*.swo
+*~
+\#*\#
+.\#*
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+.DocumentRevisions-V100
+.fseventsd
+.Spotlight-V100
+.TemporaryItems
+.Trashes
+.VolumeIcon.icns
+.com.apple.timemachine.donotpresent
+
+# Windows
+Thumbs.db
+Thumbs.db:encryptable
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+*.lnk
+
+# Linux
+.directory
+
+# ── Documentation build ──────────────────────────────────────────────────────
+docs/_build/
+docs/generated/
+site/
+.mkdocs_cache/
+
+# ── LaTeX / 수식 PDF 빌드 ────────────────────────────────────────────────────
+# 일부 문서가 .tex 로 분석·유도 수식 export 하는 경우 대비
+*.aux
+*.fdb_latexmk
+*.fls
+*.synctex.gz
+*.toc
+*.out
+*.bbl
+*.blg
+*.dvi
+*.lof
+*.lot
+
+# ── Secrets / Credentials ────────────────────────────────────────────────────
+.env.local
+.env.*.local
+secrets.py
+credentials.json
+*.pem
+*.key
+
+# ── Test / lint cache ────────────────────────────────────────────────────────
+.hypothesis/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+.tox/
+
+# ── 데이터 (참조·피험자 데이터 보존, 원자료는 제외) ──────────────────────────
+# 주의: 피험자 선택·반응시간·신경 데이터는 IRB·개인정보 정책에 따라 커밋 금지
+data/
+datasets/
+raw/
+processed/
+subjects/
+!data/.gitkeep
